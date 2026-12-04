@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sigmaz_alone_boyz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#000;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:15px}
+.header{text-align:center;margin:15px 0}
+.header h1{font-size:28px;letter-spacing:1px}
+.header h1 span{color:#00d4ff}
+.header p{color:#aaa;font-size:13px;margin-top:5px}
+.badge{background:#111;border:1px solid #00d4ff;color:#00d4ff;padding:5px 12px;border-radius:20px;font-size:12px;margin-top:10px;display:inline-block}
+.chat-box{width:100%;max-width:450px;height:55vh;background:#0a0a0a;border:1px solid #222;border-radius:20px;padding:15px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:15px 0}
+.msg{max-width:80%;padding:10px 14px;border-radius:15px;font-size:14px;line-height:1.4}
+.bot{background:#111;border:1px solid #222;align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:#00d4ff;color:#000;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+.input-area{width:100%;max-width:450px;display:flex;gap:8px}
+input{flex:1;background:#111;border:1px solid #333;color:#fff;padding:13px;border-radius:25px;outline:none;font-size:14px}
+button{border:none;cursor:pointer;border-radius:50%;width:48px;height:48px;font-size:18px}
+.send{background:#00d4ff}
+.mic{background:#222;color:#fff;border:1px solid #444}
+.footer{font-size:11px;color:#555;margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>SIGMAZ<span>_ALONE_BOYZ</span></h1>
+<p>Akela hu, par kamzor nahi.</p>
+<div class="badge">● SIGMA AI ONLINE</div>
+</div>
+<div class="chat-box" id="chat">
+<div class="msg bot">Yo Sigma! Main tera Sigmaz_alone_boyz hu. Bol kya soch raha hai? 💪</div>
+</div>
+<div class="input-area">
+<input id="inp" placeholder="Kuch likh Sigma..." />
+<button class="mic" onclick="startVoice()">🎤</button>
+<button class="send" onclick="sendMsg()">➤</button>
+</div>
+<p class="footer">Made by Rounak | Dhanbad, Jharkhand</p>
+<script>
+const chat=document.getElementById('chat');
+const inp=document.getElementById('inp');
+function addMsg(text,who){
+  const d=document.createElement('div');
+  d.className='msg '+who; d.innerText=text;
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function getReply(t){
+  t=t.toLowerCase();
+  if(t.includes('hi')||t.includes('hello')||t.includes('hey')) return "Hey Sigma! Kya haal hai? Aaj kya mission hai?";
+  if(t.includes('kaun')||t.includes('tera naam')) return "Main Sigmaz_alone_boyz hu, tera apna Sigma AI. Akela nahi chhodunga tujhe.";
+  if(t.includes('sad')||t.includes('dukhi')||t.includes('akela')||t.includes('alone')) return "Sun bhai, akela hona kamzori nahi, power hai. Sigma kabhi bheed pe depend nahi karta. Tu strong hai, bas yaad rakh.";
+  if(t.includes('padhai')||t.includes('study')) return "Padhai me Sigma rule: Phone side, 25 min focus, 5 min break. Shuru kare aaj se?";
+  if(t.includes('love')||t.includes('crush')||t.includes('ladki')) return "Sigma rule yaad rakh - Pehle khud ko itna strong bana ki duniya tujhe chase kare. Focus on grind.";
+  if(t.includes('motiv')) return "Motivation khatam ho jati hai, discipline nahi. Uth, pani pi, aur ek kaam abhi khatam kar. Bas ek.";
+  if(t.includes('kya kar')) return "Main yahi hu tere liye - baat karne, sochne aur plan banane ke liye. Bol kya karna hai?";
+  if(t.includes('bye')) return "Ja Sigma, grind kar. Wapas aana, main yahi milunga. 🔥";
+  return "Samajh gaya Sigma. Aur detail me bata, main tera full plan bana dunga.";
+}
+function sendMsg(){
+  let v=inp.value.trim(); if(!v) return;
+  addMsg(v,'user'); inp.value='';
+  setTimeout(()=>{ let r=getReply(v); addMsg(r,'bot'); speak(r); },600);
+}
+function speak(txt){
+  try{ let u=new SpeechSynthesisUtterance(txt); u.lang='hi-IN'; speechSynthesis.speak(u);}catch(e){}
+}
+function startVoice(){
+  try{
+    let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+    rec.lang='hi-IN'; rec.start();
+    rec.onresult=(e)=>{ inp.value=e.results[0][0].transcript; sendMsg(); }
+  }catch(e){ alert('Voice is browser me support nahi kar raha, likh ke bhej de'); }
+}
+inp.addEventListener('keypress',e=>{ if(e.key==='Enter') sendMsg(); });
+</script>
+</body>
+</html>
